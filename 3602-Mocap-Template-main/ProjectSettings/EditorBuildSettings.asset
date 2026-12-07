@@ -5,6 +5,12 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
+  - enabled: 1
+    path: Assets/_CourseTemplate/Scenes/MainMenu.unity
+    guid: 489214e4df264571af4833d6b1262bc5
+  - enabled: 1
+    path: Assets/_CourseTemplate/Scenes/MorningWoodREAL.unity
+    guid: 0308db9d94ee2d147829bd9bf6878f0b
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
