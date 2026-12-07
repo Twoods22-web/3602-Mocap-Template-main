@@ -63,9 +63,9 @@ public class MainMenu : MonoBehaviour
         scaler.matchWidthOrHeight = 0.5f;
         canvasObject.AddComponent<GraphicRaycaster>();
 
-        // Title, one pride colour per letter
-        TextMeshProUGUI titleText = WoodTheme.MakeText(canvasObject.transform, "Title", WoodTheme.RainbowLetters(title), 170f);
-        WoodTheme.StyleText(titleText, 0.3f, false);
+        // Title
+        TextMeshProUGUI titleText = WoodTheme.MakeText(canvasObject.transform, "Title", title, 170f);
+        WoodTheme.StyleText(titleText, 0.3f);
         RectTransform trt = titleText.rectTransform;
         trt.anchoredPosition = new Vector2(0f, 190f);
         trt.sizeDelta = new Vector2(1800f, 240f);

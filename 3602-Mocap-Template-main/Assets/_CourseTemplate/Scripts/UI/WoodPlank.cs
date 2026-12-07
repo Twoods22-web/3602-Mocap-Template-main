@@ -4,8 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// A chunky cartoon wooden sign drawn as vector shapes:
-/// dark outline, thick bottom edge, wood grain, nails
-/// and an optional rainbow trim along the bottom.
+/// dark outline, thick bottom edge, wood grain and nails.
 ///
 /// Use it like an Image: add it to a RectTransform and size the rect.
 /// </summary>
@@ -25,9 +24,6 @@ public class WoodPlank : MaskableGraphic
     public float shadowOffset = 7f;
 
     public bool nails = true;
-
-    [Tooltip("Draws a pride rainbow stripe along the bottom of the sign.")]
-    public bool rainbowTrim = true;
 
     [Tooltip("Changes the grain pattern.")]
     public int seed = 1;
@@ -54,21 +50,6 @@ public class WoodPlank : MaskableGraphic
         Rect inner = Inset(r, t);
         float innerRadius = Mathf.Max(0f, radius - t);
         WoodTheme.Fill(vh, WoodTheme.RoundRect(inner, innerRadius), Tint(WoodTheme.PlankLip));
-
-        // Rainbow trim, sitting in the bottom edge
-        if (rainbowTrim && inner.height > 18f)
-        {
-            float trimH = Mathf.Min(lip + 4f, inner.height * 0.25f);
-            float x0 = inner.xMin + innerRadius * 0.6f;
-            float x1 = inner.xMax - innerRadius * 0.6f;
-            float stripe = trimH / WoodTheme.Pride.Length;
-            for (int i = 0; i < WoodTheme.Pride.Length; i++)
-            {
-                float y = inner.yMin + trimH - (i + 1) * stripe;
-                WoodTheme.Rect(vh, new Rect(x0, y, x1 - x0, stripe + 0.5f), Tint(WoodTheme.Pride[i]));
-            }
-            lip = trimH;
-        }
 
         // Front face
         Rect face = new Rect(inner.x, inner.y + lip, inner.width, inner.height - lip);

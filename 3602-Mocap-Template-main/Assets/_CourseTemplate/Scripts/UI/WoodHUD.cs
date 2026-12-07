@@ -6,7 +6,7 @@ using UI = UnityEngine.UI;
 
 /// <summary>
 /// Gives the in-game HUD its lumberjack look: every HUD text from the
-/// UIManager sits on a wooden sign with a rainbow trim, the text gets the
+/// UIManager sits on a wooden sign, the text gets the
 /// chunky outlined style, and the score sign gets a little log icon.
 ///
 /// It adds itself to any scene that has a UIManager, so nothing needs
@@ -85,7 +85,6 @@ public class WoodHUD : MonoBehaviour
         WoodPlank plank = go.AddComponent<WoodPlank>();
         plank.raycastTarget = false;
         plank.seed = signs.Count + 1;
-        plank.rainbowTrim = big;
         if (!big)
         {
             plank.outlineWidth = 4f;
@@ -104,7 +103,6 @@ public class WoodHUD : MonoBehaviour
             irt.pivot = new Vector2(0.5f, 0.5f);
             LogRound round = icon.AddComponent<LogRound>();
             round.raycastTarget = false;
-            round.paint = WoodTheme.Pride[5];
             round.seed = 7;
         }
 

@@ -7,7 +7,6 @@ using UnityEngine.UI;
 /// <summary>
 /// Scene transition: logs drop in and stack up row by row until they cover
 /// the screen, the next scene loads behind them, then the pile tumbles away.
-/// Each row's bark is painted a pride colour, so the full pile is a pride flag.
 ///
 /// Usage: LogTransition.LoadScene("MorningWoodREAL");
 /// </summary>
@@ -161,16 +160,11 @@ public class LogTransition : MonoBehaviour
         float size = spacing * 1.17f;
 
         int rows = Mathf.CeilToInt(H / rowStep) + 1;
-        int bands = WoodTheme.Pride.Length;
 
         for (int row = 0; row < rows; row++)
         {
             float y = -H * 0.5f + spacing * 0.35f + row * rowStep;
             float offset = (row % 2 == 0) ? 0f : spacing * 0.5f;
-
-            // Top row is red, bottom row is purple.
-            int band = Mathf.Clamp(Mathf.FloorToInt((rows - 1 - row) * (float)bands / rows), 0, bands - 1);
-            Color paint = WoodTheme.Pride[band];
 
             for (float x = -W * 0.5f - spacing + offset; x < W * 0.5f + spacing; x += spacing)
             {
@@ -182,7 +176,6 @@ public class LogTransition : MonoBehaviour
 
                 LogRound round = go.AddComponent<LogRound>();
                 round.raycastTarget = false;
-                round.paint = paint;
                 round.seed = Random.Range(1, 100000);
 
                 Log log = new Log

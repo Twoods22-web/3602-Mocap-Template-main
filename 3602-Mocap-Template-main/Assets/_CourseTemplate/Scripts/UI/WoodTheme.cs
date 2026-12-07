@@ -36,16 +36,6 @@ public static class WoodTheme
     public static readonly Color TextTop = new Color32(0xFF, 0xF8, 0xE6, 0xFF);
     public static readonly Color TextBottom = new Color32(0xFF, 0xD3, 0x86, 0xFF);
 
-    // Pride flag, top to bottom.
-    public static readonly Color32[] Pride =
-    {
-        new Color32(0xE8, 0x2A, 0x2A, 0xFF), // red
-        new Color32(0xFF, 0x8A, 0x1C, 0xFF), // orange
-        new Color32(0xFF, 0xE0, 0x2E, 0xFF), // yellow
-        new Color32(0x2E, 0xB8, 0x4B, 0xFF), // green
-        new Color32(0x2A, 0x6C, 0xF0, 0xFF), // blue
-        new Color32(0x9A, 0x3C, 0xD6, 0xFF), // purple
-    };
 
     public static Color32 Darken(Color32 c, float amount)
     {
@@ -88,23 +78,6 @@ public static class WoodTheme
         m.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0f);
 
         text.UpdateMeshPadding();
-    }
-
-    /// <summary>
-    /// Colours each letter with the next pride colour.
-    /// </summary>
-    public static string RainbowLetters(string s)
-    {
-        var sb = new System.Text.StringBuilder();
-        int i = 0;
-        foreach (char ch in s)
-        {
-            if (char.IsWhiteSpace(ch)) { sb.Append(ch); continue; }
-            Color32 c = Pride[i % Pride.Length];
-            sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(c)).Append('>').Append(ch).Append("</color>");
-            i++;
-        }
-        return sb.ToString();
     }
 
     public static TextMeshProUGUI MakeText(Transform parent, string name, string value, float size)

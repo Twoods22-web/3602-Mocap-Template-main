@@ -3,18 +3,13 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The cut end of a log, drawn as vector shapes: bark ring with a stripe
-/// of paint, light wood face, growth rings and a crack.
+/// The cut end of a log, drawn as vector shapes: bark ring,
+/// light wood face, growth rings and a crack.
 /// Fits itself into the smaller side of its rect.
 /// </summary>
 [RequireComponent(typeof(CanvasRenderer))]
 public class LogRound : MaskableGraphic
 {
-    [Tooltip("Colour of the paint stripe on the bark.")]
-    public Color paint = new Color32(0xE8, 0x2A, 0x2A, 0xFF);
-
-    public bool showPaint = true;
-
     [Tooltip("Changes the rings and crack.")]
     public int seed = 1;
 
@@ -36,13 +31,6 @@ public class LogRound : MaskableGraphic
         // Outline and bark
         WoodTheme.Fill(vh, WoodTheme.Circle(c, R, 48, 0.012f, phase), Tint(WoodTheme.Outline));
         WoodTheme.Fill(vh, WoodTheme.Circle(c, barkR, 48, 0.012f, phase), Tint(WoodTheme.Bark));
-
-        // Paint stripe in the bark (a forestry paint mark, in pride colours)
-        if (showPaint)
-        {
-            float paintR = Mathf.Lerp(faceR, barkR, 0.55f);
-            WoodTheme.Line(vh, WoodTheme.Circle(c, paintR, 48), (barkR - faceR) * 0.55f, Tint(paint), true);
-        }
 
         // Bark texture ticks
         int ticks = 10;
@@ -89,10 +77,5 @@ public class LogRound : MaskableGraphic
     Color32 Tint(Color32 c)
     {
         return (Color)c * color;
-    }
-
-    Color32 Tint(Color c)
-    {
-        return c * color;
     }
 }
